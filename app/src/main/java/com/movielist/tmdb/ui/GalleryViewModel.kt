@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.movielist.tmdb.network.RetrofitClient
 import com.movielist.tmdb.network.model.Genre
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -65,14 +64,8 @@ class GalleryViewModel internal constructor(
     private fun fetchGenres() {
         if (genresJob?.isActive == true) return
         genresJob = viewModelScope.launch {
-            genres = try {
-                loadGenres()
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (_: Throwable) {
-                // Losing the filter must not cost the grid.
-                emptyList()
-            }
+            // Losing the filter must not cost the grid.
+            genres = orNull { loadGenres() }.orEmpty()
         }
     }
 

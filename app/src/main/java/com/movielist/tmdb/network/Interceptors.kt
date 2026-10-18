@@ -91,10 +91,9 @@ class StaleCacheFallbackInterceptor(private val maxStaleDays: Int) : Interceptor
         try {
             return chain.proceed(request)
         } catch (networkFailure: IOException) {
-            if (networkFailure is MissingApiKeyException ||
-                request.cacheControl.noCache ||
-                chain.call().isCanceled()
-            ) {
+            // A missing API key never gets this far: ApiKeyInterceptor comes
+            // before this one and fails the request first.
+            if (request.cacheControl.noCache || chain.call().isCanceled()) {
                 throw networkFailure
             }
             val cached = chain.proceed(

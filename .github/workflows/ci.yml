@@ -5,11 +5,19 @@ on:
     branches:
       - main
       - 'claude/**'
+  # Every pull request into main is checked before it is merged, whatever
+  # branch or fork it comes from. The build needs no secrets, so a fork's
+  # read-only token is enough.
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One run per branch, or per pull request (its ref is refs/pull/N/merge): a
+# newer push cancels the run it makes out of date.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

@@ -33,6 +33,14 @@ if (localPropertiesFile.exists()) {
 def tmdbApiKey = (localProperties.getProperty('tmdb.apiKey') ?:
         localProperties.getProperty('TMDB_API_KEY') ?:
         System.getenv('TMDB_API_KEY') ?: '').trim()
+// Properties keeps quotes as part of the value, but tmdb.apiKey="abc" means
+// the key abc.
+if (tmdbApiKey.length() >= 2 && tmdbApiKey[0] == tmdbApiKey[-1] && tmdbApiKey[0] in ['"', "'"]) {
+    tmdbApiKey = tmdbApiKey.substring(1, tmdbApiKey.length() - 1).trim()
+}
+// The key is pasted into BuildConfig.java as a string literal, so a stray
+// backslash or quote would otherwise break the build.
+def tmdbApiKeyLiteral = '"' + tmdbApiKey.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 android {
     namespace 'com.movielist.tmdb'
@@ -48,7 +56,7 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField "String", "TMDB_API_KEY", "\"${tmdbApiKey}\""
+        buildConfigField "String", "TMDB_API_KEY", tmdbApiKeyLiteral
     }
     signingConfigs {
         if (hasReleaseSigning) {

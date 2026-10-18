@@ -62,8 +62,11 @@ class MoviePager(
         private set
 
     /**
-     * Counts refreshes that replaced the list. Screens key their scroll state
-     * on it, so a refreshed list starts from the top again.
+     * Counts refreshes that replaced the list. The home carousel keys its
+     * pager state on it: its refresh button works wherever the user has
+     * swiped to, and the refreshed list starts again from the first movie.
+     * Gallery refreshes only by pulling, which starts at the top anyway, so
+     * it keys its scroll state on the pager alone.
      */
     var refreshCount by mutableIntStateOf(0)
         private set

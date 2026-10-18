@@ -109,8 +109,9 @@ exist, release builds are produced **unsigned** instead of failing.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes to `main` and `claude/**` and on
-demand, as two independent jobs:
+`.github/workflows/ci.yml` runs on pushes to `main` and `claude/**`, on every
+pull request into `main` (from any branch or fork) and on demand, as two
+independent jobs:
 
 - **build** sets up JetBrains Runtime 17 and the Android SDK, runs
   `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest`, then

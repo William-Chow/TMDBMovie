@@ -97,14 +97,6 @@ class MovieViewModel internal constructor(
         }
     }
 
-    private suspend fun <T> orNull(block: suspend () -> T): T? = try {
-        block()
-    } catch (cancellation: CancellationException) {
-        throw cancellation
-    } catch (_: Throwable) {
-        null
-    }
-
     internal companion object {
         const val MAX_CAST_SHOWN = 15
     }
