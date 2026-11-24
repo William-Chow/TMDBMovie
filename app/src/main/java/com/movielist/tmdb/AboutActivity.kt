@@ -19,8 +19,8 @@ import com.movielist.tmdb.ui.theme.TMDBMovieTheme
 import com.movielist.tmdb.util.Utils
 
 /**
- * Version, the attribution TMDB's API terms ask for, and the way back into
- * the ad consent choices for users who have to be offered one.
+ * Version, the attribution TMDB's API terms ask for, the privacy policy, and
+ * the way back into the ad consent choices for users who have to be offered one.
  */
 class AboutActivity : ComponentActivity() {
 
@@ -86,6 +86,20 @@ class AboutActivity : ComponentActivity() {
                 )
                 OutlinedButton(onClick = { Utils.openUrl(context, Utils.tmdbURL) }) {
                     Text(stringResource(R.string.tmdb_website))
+                }
+
+                HorizontalDivider()
+
+                Text(
+                    text = stringResource(R.string.privacy_policy),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.privacy_policy_summary),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                OutlinedButton(onClick = { Utils.openUrl(context, Utils.privacyPolicyURL) }) {
+                    Text(stringResource(R.string.privacy_policy_open))
                 }
 
                 if (AdsConsentManager.isPrivacyOptionsRequired) {

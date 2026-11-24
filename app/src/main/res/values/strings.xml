@@ -32,6 +32,9 @@
     <!-- Attribution wording required by the TMDB API terms of use. -->
     <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="tmdb_website">Visit themoviedb.org</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_summary">What this app handles, and what TMDB and the ads receive.</string>
+    <string name="privacy_policy_open">Read privacy policy</string>
     <string name="privacy_settings">Privacy settings</string>
     <string name="privacy_settings_summary">Review or change the choices you made about how ads may use your data.</string>
     <string name="privacy_settings_open">Open privacy settings</string>

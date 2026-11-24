@@ -34,6 +34,9 @@ class Utils {
         const val youtubeURL = "https://www.youtube.com/watch?v="
         const val tmdbURL = "https://www.themoviedb.org/"
 
+        /** The page Play lists for the app, which Play also wants reachable from inside it. */
+        const val privacyPolicyURL = "https://github.com/William-Chow/TMDBMovie/blob/main/PRIVACY.md"
+
         /** Intent extra carrying the id of the movie MovieActivity shows. */
         const val movieExtra = "movie"
 
