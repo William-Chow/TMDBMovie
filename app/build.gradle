@@ -51,6 +51,9 @@ android {
         applicationId "com.movielist.tmdb"
         minSdk 28
         targetSdk 36
+        // This project ships Movie TMsDB List (3.1 = versionCode 4, live since 2026-11-24). The next
+        // release must use versionCode 6, not 5: TMDBProject, the unreleased Compose Multiplatform
+        // rewrite of the same package, already claims 5, and Play refuses a code it has seen.
         versionCode 4
         versionName "3.1"
 
