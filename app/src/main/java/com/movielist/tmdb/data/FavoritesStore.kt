@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.movielist.tmdb.network.model.Movie
 
@@ -54,7 +53,9 @@ object FavoritesStore {
     private fun read(): List<FavoriteMovie> {
         val json = prefs.getString(KEY_MOVIES, null) ?: return emptyList()
         return try {
-            mapper.readValue(json, object : TypeReference<List<FavoriteMovie>>() {})
+            // An array, not a TypeReference<List<…>>: R8 strips the generic type a
+            // TypeReference needs, and in a release build every read then failed.
+            mapper.readValue(json, Array<FavoriteMovie>::class.java).toList()
         } catch (_: Exception) {
             // Unreadable or from an older shape; start over rather than crash.
             emptyList()
